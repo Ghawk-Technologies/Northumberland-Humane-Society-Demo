@@ -2,22 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
+/* This site commits to one warm palette regardless of OS light/dark
+   preference — it's a fixed brand system, not a themeable UI. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #f6efe2;
+  --foreground: #1e2b27;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  blockquote {
+    font-family: var(--font-fraunces), Georgia, serif;
+  }
+}
+
+@layer components {
+  /* Canvas / surfaces */
+  .bg-canvas {
+    @apply bg-warm-paper;
+  }
+
+  /* Headlines — Fraunces, used sparingly (h1/h2, pull quotes) */
+  .text-headline {
+    @apply font-display font-semibold text-teal-ink text-balance;
+  }
+
+  /* Stat numbers — IBM Plex Mono, tabular figures */
+  .text-stat {
+    @apply font-mono font-semibold text-golden-amber;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Status tags / badges — IBM Plex Mono, uppercase, AA-safe on warm-paper */
+  .text-tag {
+    @apply font-mono text-xs uppercase tracking-wide text-sage-mist-ink;
+  }
+
+  .badge {
+    @apply text-tag inline-flex items-center gap-1.5 rounded-full border border-sage-mist/50 bg-sage-mist/15 px-3 py-1;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-full px-6 py-3 font-body font-bold transition duration-200 ease-out;
+  }
+
+  .btn-adopt {
+    @apply btn bg-burnt-terracotta text-warm-paper hover:brightness-110 hover:-translate-y-0.5;
+  }
+
+  .btn-donate {
+    @apply btn bg-deep-pine-teal text-warm-paper hover:brightness-110 hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-warm-paper text-warm-paper hover:bg-warm-paper hover:text-deep-pine-teal;
+  }
 }
 
 @layer utilities {
